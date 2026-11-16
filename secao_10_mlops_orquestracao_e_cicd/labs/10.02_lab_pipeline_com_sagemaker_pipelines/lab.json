@@ -1,0 +1,64 @@
+{
+  "id": "10.2",
+  "titulo": "Construindo um pipeline com SageMaker Pipelines",
+  "objetivo": "Montar um pipeline processar, treinar, avaliar, condicionar e registrar o modelo de churn, executá-lo e inspecionar as execuções.",
+  "duracao_min": 20,
+  "custo": "US$ 0,20 a 0,60",
+  "servicos": [
+    "Amazon SageMaker AI (Pipelines, Processing, Training, Model Registry)"
+  ],
+  "pre": [
+    "7.3"
+  ],
+  "skills": [
+    "3.3.3",
+    "3.1.2",
+    "3.3.6"
+  ],
+  "partes": [
+    {
+      "n": 1,
+      "titulo": "Parâmetros e sessão",
+      "resultado_esperado": "parâmetros criados. A `PipelineSession` faz o SDK **descrever** os passos, e não executá-los."
+    },
+    {
+      "n": 2,
+      "titulo": "Passo de processamento",
+      "resultado_esperado": "o objeto `passo_processar` criado, sem executar nada ainda."
+    },
+    {
+      "n": 3,
+      "titulo": "Passo de treino",
+      "resultado_esperado": "`passo_treinar` criado. O pipeline monta o grafo pelas dependências das propriedades."
+    },
+    {
+      "n": 4,
+      "titulo": "Passo de avaliação",
+      "resultado_esperado": "`passo_avaliar` criado."
+    },
+    {
+      "n": 5,
+      "titulo": "Condição, registro e falha",
+      "resultado_esperado": "os passos `AucPassouNoLimiar`, `RegistrarModelo` e `FalharAucBaixo` criados."
+    },
+    {
+      "n": 6,
+      "titulo": "Criar e executar o pipeline",
+      "resultado_esperado": "todos os passos `Succeeded`, e uma nova versão de modelo em `PendingManualApproval` no grupo `mla-churn-xgb` (listada pelo notebook). A execução leva uns 10 a 15 minutos."
+    },
+    {
+      "n": 7,
+      "titulo": "Reexecutar com outro limiar",
+      "resultado_esperado": "execução em `Failed`, com a mensagem `AUC abaixo do limiar 0.99`. Nenhuma versão nova foi registrada."
+    }
+  ],
+  "arquivos": [
+    "10_pipeline.ipynb",
+    "avaliar.py"
+  ],
+  "limpeza": [],
+  "nomes_fixos": [
+    "mla-churn-xgb",
+    "mla-lab"
+  ]
+}

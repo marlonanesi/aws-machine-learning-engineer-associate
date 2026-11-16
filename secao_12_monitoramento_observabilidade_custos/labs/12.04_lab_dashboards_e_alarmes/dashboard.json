@@ -1,0 +1,27 @@
+{
+  "widgets": [
+    {"type": "text", "x": 0, "y": 0, "width": 24, "height": 2,
+     "properties": {"markdown": "# Conecta Fibra: ML e IA generativa\nEndpoint de churn **{{ENDPOINT}}** e uso de tokens do Bedrock (**{{MODELO}}**). Região {{REGIAO}}."}},
+    {"type": "metric", "x": 0, "y": 2, "width": 12, "height": 6,
+     "properties": {"title": "Endpoint: invocações por minuto", "view": "timeSeries", "stacked": false, "region": "{{REGIAO}}", "stat": "Sum", "period": 60,
+                    "metrics": [["AWS/SageMaker", "Invocations", "EndpointName", "{{ENDPOINT}}", "VariantName", "AllTraffic"]]}},
+    {"type": "metric", "x": 12, "y": 2, "width": 12, "height": 6,
+     "properties": {"title": "Endpoint: latência do modelo (p95, microssegundos)", "view": "timeSeries", "stacked": false, "region": "{{REGIAO}}", "stat": "p95", "period": 60,
+                    "metrics": [["AWS/SageMaker", "ModelLatency", "EndpointName", "{{ENDPOINT}}", "VariantName", "AllTraffic"],
+                                ["AWS/SageMaker", "OverheadLatency", "EndpointName", "{{ENDPOINT}}", "VariantName", "AllTraffic"]]}},
+    {"type": "metric", "x": 0, "y": 8, "width": 12, "height": 6,
+     "properties": {"title": "Endpoint: erros 4XX e 5XX", "view": "timeSeries", "stacked": false, "region": "{{REGIAO}}", "stat": "Sum", "period": 60,
+                    "metrics": [["AWS/SageMaker", "Invocation4XXErrors", "EndpointName", "{{ENDPOINT}}", "VariantName", "AllTraffic"],
+                                ["AWS/SageMaker", "Invocation5XXErrors", "EndpointName", "{{ENDPOINT}}", "VariantName", "AllTraffic"]]}},
+    {"type": "metric", "x": 12, "y": 8, "width": 12, "height": 6,
+     "properties": {"title": "Bedrock: tokens de entrada e de saída", "view": "timeSeries", "stacked": false, "region": "{{REGIAO}}", "stat": "Sum", "period": 60,
+                    "metrics": [["AWS/Bedrock", "InputTokenCount", "ModelId", "{{MODELO}}"], ["AWS/Bedrock", "OutputTokenCount", "ModelId", "{{MODELO}}"]]}},
+    {"type": "metric", "x": 0, "y": 14, "width": 12, "height": 6,
+     "properties": {"title": "Bedrock: latência média da invocação (ms)", "view": "timeSeries", "stacked": false, "region": "{{REGIAO}}", "stat": "Average", "period": 60,
+                    "metrics": [["AWS/Bedrock", "InvocationLatency", "ModelId", "{{MODELO}}"]]}},
+    {"type": "metric", "x": 12, "y": 14, "width": 12, "height": 6,
+     "properties": {"title": "Bedrock: invocações, erros e limitação de taxa", "view": "timeSeries", "stacked": false, "region": "{{REGIAO}}", "stat": "Sum", "period": 60,
+                    "metrics": [["AWS/Bedrock", "Invocations", "ModelId", "{{MODELO}}"], ["AWS/Bedrock", "InvocationClientErrors", "ModelId", "{{MODELO}}"],
+                                ["AWS/Bedrock", "InvocationThrottles", "ModelId", "{{MODELO}}"]]}}
+  ]
+}

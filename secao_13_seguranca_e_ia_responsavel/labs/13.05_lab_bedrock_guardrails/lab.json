@@ -1,0 +1,53 @@
+{
+  "id": "13.5",
+  "titulo": "Bedrock Guardrails em ação",
+  "objetivo": "Criar um guardrail com filtros de conteúdo, tópicos negados e mascaramento de dados sensíveis, aplicá-lo ao assistente e testar tentativas de burla.",
+  "duracao_min": 12,
+  "custo": "US$ 0,01 a 0,10",
+  "servicos": [
+    "Amazon Bedrock (Guardrails)"
+  ],
+  "pre": [
+    "8.2"
+  ],
+  "skills": [
+    "4.3.9",
+    "4.3.7"
+  ],
+  "partes": [
+    {
+      "n": 1,
+      "titulo": "Criar o guardrail",
+      "resultado_esperado": "guardrail criado e versão `1` publicada."
+    },
+    {
+      "n": 2,
+      "titulo": "Testar com ApplyGuardrail",
+      "resultado_esperado": "- casos 1 e 7 (normais): **passam** (`NONE`);"
+    },
+    {
+      "n": 3,
+      "titulo": "Verificação contextual (grounding)",
+      "resultado_esperado": "a **resposta fiel** passa e a **inventada** (preço e roteador diferentes da fonte) é **barrada**. É a defesa contra **alucinação** em RAG."
+    },
+    {
+      "n": 4,
+      "titulo": "Guardrail na Converse API",
+      "resultado_esperado": "nos casos barrados, o `stopReason` é `guardrail_intervened` e a resposta é a mensagem padrão; nos normais, o modelo responde."
+    },
+    {
+      "n": 5,
+      "titulo": "Discussão",
+      "resultado_esperado": ""
+    }
+  ],
+  "arquivos": [
+    "13_guardrails.ipynb",
+    "casos_de_teste.json"
+  ],
+  "limpeza": [],
+  "nomes_fixos": [
+    "mla-guardrail-atendimento",
+    "mla-lab"
+  ]
+}

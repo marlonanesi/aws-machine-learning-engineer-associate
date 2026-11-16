@@ -1,0 +1,59 @@
+{
+  "id": "9.2",
+  "titulo": "Deploy de endpoint real-time e serverless, com auto scaling",
+  "objetivo": "Implantar o modelo de churn em endpoint de tempo real e serverless, invocar, aplicar uma política de auto scaling e gerar carga para ver a escala.",
+  "duracao_min": 22,
+  "custo": "US$ 0,10 a 0,40 se apagar no fim da aula",
+  "servicos": [
+    "Amazon SageMaker AI (Endpoints)",
+    "Application Auto Scaling",
+    "Amazon CloudWatch"
+  ],
+  "pre": [
+    "6.2"
+  ],
+  "skills": [
+    "3.1.3",
+    "3.2.5",
+    "3.2.6"
+  ],
+  "partes": [
+    {
+      "n": 1,
+      "titulo": "Implantar o endpoint de tempo real",
+      "resultado_esperado": "o endpoint `mla-churn-rt` em `InService`."
+    },
+    {
+      "n": 2,
+      "titulo": "Invocar e medir a latência",
+      "resultado_esperado": "uma probabilidade entre 0 e 1 e latência de dezenas de milissegundos."
+    },
+    {
+      "n": 3,
+      "titulo": "Endpoint serverless",
+      "resultado_esperado": "a primeira chamada é mais lenta; as seguintes, parecidas com as do tempo real."
+    },
+    {
+      "n": 4,
+      "titulo": "Configurar o auto scaling",
+      "resultado_esperado": "`instâncias (atual, desejada): (1, 1)`."
+    },
+    {
+      "n": 5,
+      "titulo": "Gerar carga e ver a escala",
+      "resultado_esperado": "a contagem desejada vai para 2 e, depois de alguns minutos, a atual também. A escala **não é instantânea**: o alarme, a criação da instância e o cooldown levam minutos."
+    }
+  ],
+  "arquivos": [
+    "09_endpoints.ipynb",
+    "carga.py",
+    "limpeza.py"
+  ],
+  "limpeza": [
+    "limpeza.py"
+  ],
+  "nomes_fixos": [
+    "mla-churn-modelo",
+    "mla-lab"
+  ]
+}

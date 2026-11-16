@@ -1,0 +1,65 @@
+{
+  "id": "8.6",
+  "titulo": "Construindo um RAG com Knowledge Bases e S3 Vectors",
+  "objetivo": "Criar uma Knowledge Base com os manuais da Conecta Fibra (S3 + S3 Vectors), sincronizar, consultar com RetrieveAndGenerate e testar a atualização de um documento.",
+  "duracao_min": 18,
+  "custo": "US$ 0,05 a 0,30",
+  "servicos": [
+    "Amazon Bedrock (Knowledge Bases)",
+    "Amazon S3 Vectors",
+    "Amazon S3"
+  ],
+  "pre": [
+    "4.3",
+    "8.2"
+  ],
+  "skills": [
+    "3.2.7",
+    "3.2.8",
+    "2.1.5",
+    "3.3.11"
+  ],
+  "partes": [
+    {
+      "n": 1,
+      "titulo": "Subir os documentos",
+      "resultado_esperado": "seis arquivos `.md` em `s3://mla-c02-<conta>-us-east-2/lab-08-06/docs/`."
+    },
+    {
+      "n": 2,
+      "titulo": "Criar a knowledge base no console",
+      "resultado_esperado": "a resposta no painel de teste com **citações** apontando para `planos_e_precos.md`."
+    },
+    {
+      "n": 3,
+      "titulo": "Retrieve: só a recuperação",
+      "resultado_esperado": "uma tabela com **pontuação**, **documento** e o início do **trecho** dos resultados mais próximos, com `suporte_tecnico.md` no topo."
+    },
+    {
+      "n": 4,
+      "titulo": "RetrieveAndGenerate: resposta com citações",
+      "resultado_esperado": "respostas fundamentadas com as fontes. Para o plano inexistente, o modelo deve dizer que não encontrou a informação."
+    },
+    {
+      "n": 5,
+      "titulo": "Medir a recuperação",
+      "resultado_esperado": "uma taxa de acerto (por exemplo 10 a 12 de 12). Se alguma pergunta falhar, discuta ajustes: tamanho do chunk, `numberOfResults`, filtros de metadado ou reranking."
+    },
+    {
+      "n": 6,
+      "titulo": "O ciclo de atualização",
+      "resultado_esperado": "antes da sincronização, a resposta traz o preço antigo (R$ 99,90). Depois, o novo (R$ 109,90)."
+    }
+  ],
+  "arquivos": [
+    "08_rag_knowledge_base.ipynb",
+    "limpeza.py"
+  ],
+  "limpeza": [
+    "limpeza.py"
+  ],
+  "nomes_fixos": [
+    "mla-kb-conecta",
+    "mla-lab"
+  ]
+}

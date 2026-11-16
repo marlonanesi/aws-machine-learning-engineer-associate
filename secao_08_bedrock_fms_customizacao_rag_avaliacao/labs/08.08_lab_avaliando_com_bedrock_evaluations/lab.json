@@ -1,0 +1,54 @@
+{
+  "id": "8.8",
+  "titulo": "Avaliando respostas com Bedrock Evaluations",
+  "objetivo": "Rodar uma avaliação com LLM-as-a-judge sobre um conjunto pequeno de perguntas do atendimento e comparar dois modelos.",
+  "duracao_min": 10,
+  "custo": "US$ 0,05 a 0,30",
+  "servicos": [
+    "Amazon Bedrock (Evaluations)",
+    "Amazon S3"
+  ],
+  "pre": [
+    "8.2"
+  ],
+  "skills": [
+    "2.3.9",
+    "2.3.6",
+    "4.1.6"
+  ],
+  "partes": [
+    {
+      "n": 1,
+      "titulo": "Gerar o dataset",
+      "resultado_esperado": "uma tabela com 10 perguntas da categoria `com_resposta_no_manual` e 2 da `sem_resposta_no_manual`."
+    },
+    {
+      "n": 2,
+      "titulo": "Enviar ao S3",
+      "resultado_esperado": "`s3://mla-c02-<conta>-us-east-2/lab-08-08/dataset/avaliacao_atendimento.jsonl`."
+    },
+    {
+      "n": 3,
+      "titulo": "Criar as avaliações no console",
+      "resultado_esperado": "duas avaliações em `Completed`."
+    },
+    {
+      "n": 4,
+      "titulo": "Ler os resultados",
+      "resultado_esperado": "as notas dos dois modelos lado a lado e os arquivos de resultado em `lab-08-08/resultados/`."
+    },
+    {
+      "n": 5,
+      "titulo": "Interpretar",
+      "resultado_esperado": ""
+    }
+  ],
+  "arquivos": [
+    "08_avaliacao.ipynb",
+    "gerar_dataset.py"
+  ],
+  "limpeza": [],
+  "nomes_fixos": [
+    "mla-lab"
+  ]
+}

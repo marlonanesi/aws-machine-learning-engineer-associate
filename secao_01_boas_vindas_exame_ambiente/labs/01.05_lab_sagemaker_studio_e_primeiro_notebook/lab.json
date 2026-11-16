@@ -1,0 +1,58 @@
+{
+  "id": "1.5",
+  "titulo": "Preparando o SageMaker AI Studio e o primeiro notebook",
+  "objetivo": "Criar o domínio do SageMaker AI Studio, abrir um JupyterLab, baixar o material do curso e gerar os dados do cenário Conecta Fibra.",
+  "duracao_min": 11,
+  "custo": "US$ 0,05 a 0,20 (ml.t3.medium por poucas horas)",
+  "servicos": [
+    "Amazon SageMaker AI (Studio, JupyterLab)",
+    "Amazon S3",
+    "IAM"
+  ],
+  "pre": [
+    "1.4"
+  ],
+  "skills": [
+    "2.2.1"
+  ],
+  "partes": [
+    {
+      "n": 1,
+      "titulo": "Criar o domínio do Studio",
+      "resultado_esperado": "o domínio aparece como **Ready** (Pronto) e você vê o botão **Open Studio**."
+    },
+    {
+      "n": 2,
+      "titulo": "Abrir o JupyterLab",
+      "resultado_esperado": "o JupyterLab abre numa nova aba, com o gerenciador de arquivos à esquerda."
+    },
+    {
+      "n": 3,
+      "titulo": "Liberar os serviços de IA para a role de execução",
+      "resultado_esperado": "a role mostra a política `mla-ia-generativa` anexada."
+    },
+    {
+      "n": 4,
+      "titulo": "Baixar o material do curso",
+      "resultado_esperado": "o notebook abre com o kernel **Python 3**."
+    },
+    {
+      "n": 5,
+      "titulo": "Executar o notebook de ambiente",
+      "resultado_esperado": "o notebook imprime algo como `clientes_conecta.csv: 20600 linhas, churn médio 12.0%` e o caminho `s3://mla-c02-.../dados/clientes_conecta.csv`. Confira o arquivo no console do **S3**."
+    },
+    {
+      "n": 6,
+      "titulo": "Parar o espaço",
+      "resultado_esperado": "o espaço não está mais cobrando. Seus arquivos continuam salvos, e você retoma com **Run** no próximo lab."
+    }
+  ],
+  "arquivos": [
+    "00_ambiente.ipynb"
+  ],
+  "limpeza": [],
+  "nomes_fixos": [
+    "mla-ia-generativa",
+    "mla-lab"
+  ]
+}

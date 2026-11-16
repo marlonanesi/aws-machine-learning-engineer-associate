@@ -1,0 +1,51 @@
+{
+  "id": "2.4",
+  "titulo": "Data lake do zero: S3, Glue Crawler e Athena (do CSV ao Parquet)",
+  "objetivo": "Montar um mini data lake: dados de clientes no S3, catálogo com Glue Crawler e consultas no Athena, convertendo CSV em Parquet particionado.",
+  "duracao_min": 14,
+  "custo": "US$ 0,05 a 0,20",
+  "servicos": [
+    "Amazon S3",
+    "AWS Glue (Data Catalog, Crawler)",
+    "Amazon Athena"
+  ],
+  "pre": [
+    "1.5"
+  ],
+  "skills": [
+    "1.1.1",
+    "1.1.5",
+    "1.1.6"
+  ],
+  "partes": [
+    {
+      "n": 1,
+      "titulo": "Preparar os dados no S3",
+      "resultado_esperado": "no console do **S3**, a pasta `lake/raw/clientes/` contém `clientes_conecta.csv`."
+    },
+    {
+      "n": 2,
+      "titulo": "Catalogar com o Glue Crawler",
+      "resultado_esperado": "o crawler termina com sucesso e cria a tabela `raw_clientes` em **Tables** (Tabelas). Abra a tabela e veja o **esquema**: tipos como `bigint`, `double` e `string`."
+    },
+    {
+      "n": 3,
+      "titulo": "Consultar o CSV no Athena",
+      "resultado_esperado": "a consulta 2 mostra **variações de escrita** em `plano` (por exemplo `300MB`, `300mb` e ` 300 MB`). Isso é sujeira dos dados, que vamos tratar na conversão. A consulta 3 lê o arquivo CSV inteiro mesmo usando só duas colunas."
+    },
+    {
+      "n": 4,
+      "titulo": "Converter para Parquet particionado (CTAS)",
+      "resultado_esperado": "a tabela Parquet lê bem menos bytes. Como os arquivos do laboratório são pequenos, a diferença é de KB e de milissegundos. Imagine o mesmo ganho em 200 GB de dados."
+    }
+  ],
+  "arquivos": [
+    "consultas.sql",
+    "limpeza.sh",
+    "setup_dados.py"
+  ],
+  "limpeza": [
+    "limpeza.sh"
+  ],
+  "nomes_fixos": []
+}

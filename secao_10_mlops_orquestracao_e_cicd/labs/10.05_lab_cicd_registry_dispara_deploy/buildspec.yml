@@ -1,0 +1,24 @@
+version: 0.2
+
+# Executado pelo CodeBuild a cada disparo do pipeline.
+# ROLE_ARN (role de execução do SageMaker) vem das variáveis de ambiente do projeto CodeBuild.
+env:
+  variables:
+    GRUPO: "mla-churn-xgb"
+    ENDPOINT: "mla-churn-prod"
+    ALARME: "mla-churn-5xx"
+    ESTRATEGIA: "ALL_AT_ONCE"   # troque por CANARY ou LINEAR e faça um novo commit para mudar a estratégia
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.12
+    commands:
+      - pip install --quiet --upgrade boto3
+  build:
+    commands:
+      - echo "Iniciando o deploy da versão aprovada de $GRUPO"
+      - python deploy_endpoint.py
+  post_build:
+    commands:
+      - echo "Fim do deploy. Consulte o status do endpoint $ENDPOINT no console do SageMaker AI."

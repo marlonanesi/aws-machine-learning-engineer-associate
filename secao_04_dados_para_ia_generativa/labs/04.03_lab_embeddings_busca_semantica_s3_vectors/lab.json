@@ -1,0 +1,73 @@
+{
+  "id": "4.3",
+  "titulo": "Embeddings e busca semântica com Amazon Titan e S3 Vectors",
+  "objetivo": "Gerar embeddings dos manuais da Conecta Fibra com o Titan Text Embeddings, guardar num vector bucket do S3 Vectors e fazer buscas semânticas com filtro por metadado.",
+  "duracao_min": 15,
+  "custo": "US$ 0,01 a 0,10",
+  "servicos": [
+    "Amazon Bedrock (Titan Text Embeddings V2)",
+    "Amazon S3 Vectors",
+    "Amazon S3"
+  ],
+  "pre": [
+    "1.5"
+  ],
+  "skills": [
+    "1.1.7",
+    "1.2.5",
+    "1.2.7"
+  ],
+  "partes": [
+    {
+      "n": 1,
+      "titulo": "Conferir as permissões da role e o acesso ao modelo",
+      "resultado_esperado": "a role tem a política e o Titan Text Embeddings V2 aparece como disponível no catálogo do Bedrock."
+    },
+    {
+      "n": 2,
+      "titulo": "Abrir o notebook e gerar um embedding",
+      "resultado_esperado": "o notebook imprime `dimensões: 512` e os primeiros valores do vetor."
+    },
+    {
+      "n": 3,
+      "titulo": "Significado parecido, vetores próximos",
+      "resultado_esperado": "a frase \"Oscilação intermitente no período noturno\" tem a maior similaridade, **sem nenhuma palavra em comum** com a pergunta."
+    },
+    {
+      "n": 4,
+      "titulo": "Preparar os trechos (chunking)",
+      "resultado_esperado": "cerca de 24 trechos de tamanho fixo e 34 trechos por seção. O chunking por seção gera mais trechos, porém menores e cada um com uma ideia completa e o título do documento."
+    },
+    {
+      "n": 5,
+      "titulo": "Criar o vector bucket e os índices",
+      "resultado_esperado": "os dois índices aparecem no vector bucket."
+    },
+    {
+      "n": 6,
+      "titulo": "Gerar e inserir os vetores",
+      "resultado_esperado": "`manuais-fixo: N vetores inseridos` e `manuais-secoes: M vetores inseridos`."
+    },
+    {
+      "n": 7,
+      "titulo": "Buscar por significado, com e sem filtro",
+      "resultado_esperado": "o primeiro resultado da busca 1 vem de `suporte_tecnico.md`; o da busca 2 vem de `privacidade_e_lgpd.md`."
+    },
+    {
+      "n": 8,
+      "titulo": "Qual chunking acerta mais?",
+      "resultado_esperado": "duas taxas de acerto (por exemplo 83% x 100%). Discuta por que o chunking por estrutura costuma preservar melhor o contexto neste conjunto de manuais."
+    }
+  ],
+  "arquivos": [
+    "04_embeddings_s3_vectors.ipynb",
+    "limpeza.py"
+  ],
+  "limpeza": [
+    "limpeza.py"
+  ],
+  "nomes_fixos": [
+    "mla-ia-generativa",
+    "mla-lab"
+  ]
+}

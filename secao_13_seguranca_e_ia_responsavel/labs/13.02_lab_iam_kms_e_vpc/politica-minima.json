@@ -1,0 +1,49 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "LerEGravarSoNoPrefixoDoLab",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject"],
+      "Resource": "arn:aws:s3:::{{BUCKET}}/lab-13-02/*"
+    },
+    {
+      "Sid": "ListarSoOPrefixoDoLab",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::{{BUCKET}}",
+      "Condition": {"StringLike": {"s3:prefix": ["lab-13-02/*"]}}
+    },
+    {
+      "Sid": "UsarSoAChaveDoCurso",
+      "Effect": "Allow",
+      "Action": ["kms:Decrypt", "kms:GenerateDataKey", "kms:DescribeKey", "kms:CreateGrant"],
+      "Resource": "{{KMS_ARN}}"
+    },
+    {
+      "Sid": "LogsDoSageMaker",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents", "logs:DescribeLogStreams"],
+      "Resource": "arn:aws:logs:{{REGIAO}}:{{CONTA}}:log-group:/aws/sagemaker/*"
+    },
+    {
+      "Sid": "BaixarImagensDeContainer",
+      "Effect": "Allow",
+      "Action": ["ecr:GetAuthorizationToken", "ecr:BatchGetImage", "ecr:GetDownloadUrlForLayer", "ecr:BatchCheckLayerAvailability"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ModoVpc",
+      "Effect": "Allow",
+      "Action": ["ec2:CreateNetworkInterface", "ec2:CreateNetworkInterfacePermission", "ec2:DeleteNetworkInterface", "ec2:DescribeNetworkInterfaces",
+                 "ec2:DescribeVpcs", "ec2:DescribeSubnets", "ec2:DescribeSecurityGroups", "ec2:DescribeDhcpOptions"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "Metricas",
+      "Effect": "Allow",
+      "Action": "cloudwatch:PutMetricData",
+      "Resource": "*"
+    }
+  ]
+}

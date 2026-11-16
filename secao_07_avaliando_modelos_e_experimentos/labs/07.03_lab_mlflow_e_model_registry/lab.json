@@ -1,0 +1,66 @@
+{
+  "id": "7.3",
+  "titulo": "Rastreando experimentos com MLflow e registrando o melhor modelo",
+  "objetivo": "Registrar parâmetros e métricas de várias execuções no MLflow do SageMaker AI, comparar e promover o melhor modelo ao Model Registry.",
+  "duracao_min": 16,
+  "custo": "US$ 0,20 a 1,00 (apagar o MLflow ao final)",
+  "servicos": [
+    "Amazon SageMaker AI (MLflow, Model Registry)",
+    "Amazon S3"
+  ],
+  "pre": [
+    "6.2"
+  ],
+  "skills": [
+    "2.3.1",
+    "2.3.6",
+    "3.3.6"
+  ],
+  "partes": [
+    {
+      "n": 1,
+      "titulo": "Criar o tracking server (comece por aqui)",
+      "resultado_esperado": "o servidor aparece como `Creating` e depois `Created`."
+    },
+    {
+      "n": 2,
+      "titulo": "Conectar o notebook",
+      "resultado_esperado": "`tracking: arn:aws:sagemaker:...:mlflow-tracking-server/mla-mlflow`."
+    },
+    {
+      "n": 3,
+      "titulo": "Carregar os dados",
+      "resultado_esperado": "os três conjuntos com as mesmas formas do lab anterior."
+    },
+    {
+      "n": 4,
+      "titulo": "Rodar três experimentos",
+      "resultado_esperado": "três linhas com AUC e recall de validação, e um `run` por modelo no MLflow."
+    },
+    {
+      "n": 5,
+      "titulo": "Comparar as execuções",
+      "resultado_esperado": "a tabela com os runs e a tela de comparação lado a lado."
+    },
+    {
+      "n": 6,
+      "titulo": "Registrar o melhor modelo",
+      "resultado_esperado": "`aprovado no Model Registry: arn:aws:sagemaker:...:model-package/mla-churn-modelo/1`."
+    },
+    {
+      "n": 7,
+      "titulo": "Registrar o XGBoost que vamos implantar",
+      "resultado_esperado": "a versão do `mla-churn-xgb` com status **Approved**."
+    }
+  ],
+  "arquivos": [
+    "07_mlflow_registry.ipynb"
+  ],
+  "limpeza": [],
+  "nomes_fixos": [
+    "mla-churn-modelo",
+    "mla-churn-xgb",
+    "mla-ia-generativa",
+    "mla-lab"
+  ]
+}

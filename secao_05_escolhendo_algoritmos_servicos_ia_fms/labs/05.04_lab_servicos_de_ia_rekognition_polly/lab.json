@@ -1,0 +1,59 @@
+{
+  "id": "5.4",
+  "titulo": "Serviços de IA via API: Rekognition e Polly",
+  "objetivo": "Chamar serviços de IA prontos com boto3 e comparar o esforço com treinar um modelo próprio.",
+  "duracao_min": 10,
+  "custo": "US$ 0 a 0,05",
+  "servicos": [
+    "Amazon Rekognition",
+    "Amazon Polly",
+    "Amazon S3"
+  ],
+  "pre": [
+    "1.5"
+  ],
+  "skills": [
+    "2.1.8"
+  ],
+  "partes": [
+    {
+      "n": 1,
+      "titulo": "Gerar as imagens de exemplo",
+      "resultado_esperado": "a etiqueta da Conecta Fibra aparece no notebook, com modelo, serial, MAC e nome da rede."
+    },
+    {
+      "n": 2,
+      "titulo": "Rekognition: ler o texto da etiqueta",
+      "resultado_esperado": "o Rekognition devolve as quatro linhas da etiqueta com confiança alta (acima de 90%), sem nenhum treino."
+    },
+    {
+      "n": 3,
+      "titulo": "Rekognition: rótulos de uma foto (opcional)",
+      "resultado_esperado": "uma lista de rótulos com confiança, como `Electronics` ou `Router`, dependendo da foto."
+    },
+    {
+      "n": 4,
+      "titulo": "Polly: um aviso falado",
+      "resultado_esperado": "um aviso falado em português e a contagem de caracteres cobrados."
+    },
+    {
+      "n": 5,
+      "titulo": "Comprehend e Textract",
+      "resultado_esperado": "um dos dois cenários. Nos dois casos, o conceito é o mesmo: uma chamada de API, sem treinar nada."
+    },
+    {
+      "n": 6,
+      "titulo": "Compare com treinar um modelo próprio",
+      "resultado_esperado": "você consegue argumentar que, para texto comum, o serviço pronto vence em tempo, dados e manutenção, e que um modelo próprio só compensa para algo muito específico, como defeitos particulares dos seus equipamentos."
+    }
+  ],
+  "arquivos": [
+    "05_servicos_de_ia.ipynb",
+    "gerar_imagens.py"
+  ],
+  "limpeza": [],
+  "nomes_fixos": [
+    "mla-ia-generativa",
+    "mla-lab"
+  ]
+}

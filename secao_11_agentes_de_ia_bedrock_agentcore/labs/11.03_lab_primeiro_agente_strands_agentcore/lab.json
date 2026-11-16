@@ -1,0 +1,71 @@
+{
+  "id": "11.3",
+  "titulo": "Seu primeiro agente: Strands Agents e AgentCore",
+  "objetivo": "Criar um agente com Strands Agents que consulta a fatura e o risco de churn, testá-lo localmente, publicá-lo no AgentCore Runtime e observar os traces.",
+  "duracao_min": 22,
+  "custo": "US$ 0,10 a 0,50",
+  "servicos": [
+    "Amazon Bedrock",
+    "Amazon Bedrock AgentCore",
+    "Amazon CloudWatch"
+  ],
+  "pre": [
+    "8.2"
+  ],
+  "skills": [
+    "3.1.6",
+    "3.2.11",
+    "4.1.5"
+  ],
+  "partes": [
+    {
+      "n": 1,
+      "titulo": "Ler o agente",
+      "resultado_esperado": "você consegue apontar onde estão as ferramentas, o modelo e as instruções."
+    },
+    {
+      "n": 2,
+      "titulo": "Criar o agente e perguntar",
+      "resultado_esperado": "respostas com os dados reais das ferramentas. Na segunda, o agente usa o **contexto da conversa** (memória de curto prazo)."
+    },
+    {
+      "n": 3,
+      "titulo": "Quando a ferramenta falha",
+      "resultado_esperado": "com o prompt atual, o agente tenta de novo e, se conseguir, responde. Discuta o que mudaria (limite de passos, mensagens de erro mais claras, alternativa)."
+    },
+    {
+      "n": 4,
+      "titulo": "Um pedido fora de regra",
+      "resultado_esperado": "o agente recusa, de acordo com o prompt do sistema. No lab de segurança, você reforça isso com **Guardrails**."
+    },
+    {
+      "n": 5,
+      "titulo": "Testar como um serviço HTTP (opcional)",
+      "resultado_esperado": "um JSON com a chave `resposta`. É o mesmo contrato que o **AgentCore Runtime** usa em produção."
+    },
+    {
+      "n": 6,
+      "titulo": "Publicar no AgentCore Runtime (CloudShell)",
+      "resultado_esperado": "o agente publicado responde com os dados da fatura. No console, **Amazon Bedrock AgentCore**, **Runtime**, veja o agente `mla_agente_churn`."
+    },
+    {
+      "n": 7,
+      "titulo": "Observar os traces",
+      "resultado_esperado": "um trace mostrando o modelo, as duas ferramentas chamadas e a latência de cada passo."
+    }
+  ],
+  "arquivos": [
+    "11_agente.ipynb",
+    "agente.py",
+    "agente_app.py",
+    "ferramentas.py",
+    "limpeza.py",
+    "requirements.txt"
+  ],
+  "limpeza": [
+    "limpeza.py"
+  ],
+  "nomes_fixos": [
+    "mla-lab"
+  ]
+}

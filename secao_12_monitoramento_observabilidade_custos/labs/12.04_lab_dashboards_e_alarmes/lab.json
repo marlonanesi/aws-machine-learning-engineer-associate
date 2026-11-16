@@ -1,0 +1,66 @@
+{
+  "id": "12.4",
+  "titulo": "Dashboards e alarmes para endpoints e Bedrock",
+  "objetivo": "Montar um dashboard do CloudWatch para um endpoint do SageMaker e para o uso de tokens do Bedrock, e criar alarmes com notificação.",
+  "duracao_min": 12,
+  "custo": "US$ 0,05 a 0,30",
+  "servicos": [
+    "Amazon CloudWatch",
+    "Amazon SNS",
+    "Amazon Bedrock",
+    "Amazon SageMaker AI"
+  ],
+  "pre": [
+    "9.2",
+    "8.2"
+  ],
+  "skills": [
+    "4.2.3",
+    "4.1.2",
+    "4.2.2"
+  ],
+  "partes": [
+    {
+      "n": 1,
+      "titulo": "Endpoint serverless",
+      "resultado_esperado": "endpoint `InService`, sem instância ligada (serverless)."
+    },
+    {
+      "n": 2,
+      "titulo": "Ligar o log de invocação do Bedrock (CloudShell)",
+      "resultado_esperado": "`log de invocação do Bedrock LIGADO`."
+    },
+    {
+      "n": 3,
+      "titulo": "Gerar tráfego",
+      "resultado_esperado": "métricas de invocações, latência, erros e tokens sendo geradas. Podem levar alguns minutos para aparecer."
+    },
+    {
+      "n": 4,
+      "titulo": "O dashboard",
+      "resultado_esperado": "um painel único com as métricas de ML e de IA generativa. Ajuste o período para os últimos 15 minutos."
+    },
+    {
+      "n": 5,
+      "titulo": "Alarmes com notificação",
+      "resultado_esperado": "`mla-endpoint-erros-4xx` em `ALARM` e um e-mail de alerta."
+    },
+    {
+      "n": 6,
+      "titulo": "Logs com o Logs Insights",
+      "resultado_esperado": "uma tabela com as últimas chamadas e os tokens de cada uma."
+    }
+  ],
+  "arquivos": [
+    "12_dashboard_alarmes.ipynb",
+    "dashboard.json",
+    "habilitar_logs_bedrock.py",
+    "limpeza.py"
+  ],
+  "limpeza": [
+    "limpeza.py"
+  ],
+  "nomes_fixos": [
+    "mla-lab"
+  ]
+}

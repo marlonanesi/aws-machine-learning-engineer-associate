@@ -1,0 +1,58 @@
+{
+  "id": "1.4",
+  "titulo": "Criando a conta, orçamento e alertas de custo",
+  "objetivo": "Abrir a conta no plano gratuito, proteger o acesso com MFA, criar um orçamento com alertas e identificar a região do projeto.",
+  "duracao_min": 11,
+  "custo": "US$ 0 (créditos do cadastro)",
+  "servicos": [
+    "AWS Billing and Cost Management",
+    "AWS Budgets",
+    "IAM"
+  ],
+  "pre": [],
+  "skills": [
+    "4.2.5"
+  ],
+  "partes": [
+    {
+      "n": 1,
+      "titulo": "Criar a conta no plano gratuito",
+      "resultado_esperado": "você consegue entrar no **AWS Management Console** (Console de gerenciamento da AWS)."
+    },
+    {
+      "n": 2,
+      "titulo": "Proteger o usuário raiz com MFA",
+      "resultado_esperado": "o usuário raiz mostra um dispositivo MFA ativo. A partir de agora o login pede o código do aplicativo."
+    },
+    {
+      "n": 3,
+      "titulo": "Criar um usuário de trabalho",
+      "resultado_esperado": "você entra no console como `mla-admin` com MFA."
+    },
+    {
+      "n": 4,
+      "titulo": "Conferir a região e o saldo de crédito",
+      "resultado_esperado": "você vê o crédito de US$ 100 (mais créditos de atividades quando completar) e a data em que o plano termina."
+    },
+    {
+      "n": 5,
+      "titulo": "Criar o orçamento com alertas",
+      "resultado_esperado": "o orçamento aparece na lista com os alertas e o status **OK**."
+    },
+    {
+      "n": 6,
+      "titulo": "Ativar as tags de custo (para o resto do curso)",
+      "resultado_esperado": "anotado na sua lista para o próximo lab (a ativação só é possível depois do primeiro recurso com tag)."
+    },
+    {
+      "n": 7,
+      "titulo": "Ganhar créditos extras",
+      "resultado_esperado": "o saldo de créditos aumenta depois que a AWS processa a atividade (pode levar algumas horas)."
+    }
+  ],
+  "arquivos": [
+    "checklist-conta.md"
+  ],
+  "limpeza": [],
+  "nomes_fixos": []
+}

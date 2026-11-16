@@ -1,0 +1,5 @@
+#!/bin/sh
+# Confere os labs alterados antes de cada commit. Ative uma vez com:  git config core.hooksPath .githooks
+PY=$(command -v python3 || command -v python)
+[ -z "$PY" ] && exit 0
+exec "$PY" _compartilhado/validar_lab.py --staged

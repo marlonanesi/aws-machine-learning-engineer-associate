@@ -1,0 +1,67 @@
+{
+  "id": "13.2",
+  "titulo": "IAM mínimo, KMS e SageMaker em VPC",
+  "objetivo": "Criar um role de menor privilégio para o SageMaker, criptografar dados com uma chave KMS própria e rodar um job em VPC sem internet usando VPC endpoints.",
+  "duracao_min": 20,
+  "custo": "US$ 0,10 a 0,50 (endpoints de interface cobram por hora)",
+  "servicos": [
+    "IAM",
+    "AWS KMS",
+    "Amazon VPC",
+    "Amazon SageMaker AI"
+  ],
+  "pre": [
+    "6.2"
+  ],
+  "skills": [
+    "4.3.2",
+    "4.3.3",
+    "4.3.6",
+    "3.2.4"
+  ],
+  "partes": [
+    {
+      "n": 1,
+      "titulo": "Criar o ambiente seguro (CloudShell)",
+      "resultado_esperado": "o resumo com os IDs, gravado em `s3://<bucket>/lab-13-02/seguranca.json`. Leva alguns minutos (os endpoints precisam ficar disponíveis)."
+    },
+    {
+      "n": 2,
+      "titulo": "Dados criptografados",
+      "resultado_esperado": "`criptografia: aws:kms | chave: <id>`."
+    },
+    {
+      "n": 3,
+      "titulo": "O job isolado",
+      "resultado_esperado": "o job termina em `Completed`."
+    },
+    {
+      "n": 4,
+      "titulo": "Conferir o resultado",
+      "resultado_esperado": "o JSON mostra `arquivos_lidos: 1`, `linhas: 500` e **`tem_internet: false`** com o erro de rede. A saída aparece criptografada com a chave do curso."
+    },
+    {
+      "n": 5,
+      "titulo": "O AccessDenied",
+      "resultado_esperado": "o job **falha** com acesso negado ao objeto. É o menor privilégio funcionando."
+    },
+    {
+      "n": 6,
+      "titulo": "Diagnosticar",
+      "resultado_esperado": ""
+    }
+  ],
+  "arquivos": [
+    "13_vpc.ipynb",
+    "limpar_seguranca.py",
+    "politica-minima.json",
+    "setup_seguranca.py",
+    "verificar.py"
+  ],
+  "limpeza": [
+    "limpar_seguranca.py"
+  ],
+  "nomes_fixos": [
+    "mla-lab"
+  ]
+}

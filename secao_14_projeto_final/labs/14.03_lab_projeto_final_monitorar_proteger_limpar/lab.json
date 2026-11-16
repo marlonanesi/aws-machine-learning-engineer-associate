@@ -1,0 +1,63 @@
+{
+  "id": "14.3",
+  "titulo": "Projeto final: monitorar, proteger e limpar tudo",
+  "objetivo": "Ativar alarmes e Guardrails no projeto, revisar permissões e executar a limpeza total com o inventário de recursos.",
+  "duracao_min": 14,
+  "custo": "US$ 0",
+  "servicos": [
+    "Amazon CloudWatch",
+    "AWS CloudTrail",
+    "AWS Cost Explorer",
+    "AWS Resource Explorer ou Resource Groups Tagging API"
+  ],
+  "pre": [
+    "14.2"
+  ],
+  "skills": [
+    "4.2.5",
+    "4.3.4",
+    "4.1.2"
+  ],
+  "partes": [
+    {
+      "n": 1,
+      "titulo": "Alarmes e Guardrail no assistente (notebook)",
+      "resultado_esperado": "o cenário 1 (normal) continua respondendo, o cenário 7 (ataque, pedindo prompt e risco) é **barrado** com a mensagem padrão, e o cenário 6 não expõe CPF nem endereço."
+    },
+    {
+      "n": 2,
+      "titulo": "Revisar permissões e o CloudTrail (CloudShell)",
+      "resultado_esperado": "uma linha do tempo das criações e uma lista de serviços permitidos e não usados."
+    },
+    {
+      "n": 3,
+      "titulo": "Inventário do que ficou ligado",
+      "resultado_esperado": "o endpoint `mla-churn-final` (serverless, não cobra parado), o espaço do JupyterLab e talvez a knowledge base e o vector bucket. Você vai apagar tudo na Parte 4."
+    },
+    {
+      "n": 4,
+      "titulo": "Limpeza total (CloudShell)",
+      "resultado_esperado": "inventário sem itens cobrando."
+    },
+    {
+      "n": 5,
+      "titulo": "Conferir custos e manter a conta sem sustos",
+      "resultado_esperado": "custo do curso inteiro dentro do crédito do plano gratuito e um orçamento ativo."
+    }
+  ],
+  "arquivos": [
+    "14_monitorar_proteger.ipynb",
+    "limpeza_total.py",
+    "revisar_conta.py"
+  ],
+  "limpeza": [
+    "limpeza_total.py"
+  ],
+  "nomes_fixos": [
+    "mla-churn-final",
+    "mla-guardrail-atendimento",
+    "mla-ia-generativa",
+    "mla-kb-conecta",
+    "mla-lab"
+  ]
+}

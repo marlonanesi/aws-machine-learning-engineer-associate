@@ -1,0 +1,69 @@
+{
+  "id": "10.5",
+  "titulo": "CI/CD: a aprovação no Model Registry dispara o deploy",
+  "objetivo": "Automatizar o deploy: aprovar uma versão no Model Registry dispara uma regra do EventBridge que aciona o CodePipeline e o CodeBuild, que atualizam o endpoint com canary e rollback.",
+  "duracao_min": 20,
+  "custo": "US$ 0,20 a 0,80",
+  "servicos": [
+    "AWS CodeCommit ou CodeConnections",
+    "AWS CodeBuild",
+    "AWS CodePipeline",
+    "Amazon EventBridge",
+    "Amazon SageMaker AI"
+  ],
+  "pre": [
+    "10.2",
+    "9.2"
+  ],
+  "skills": [
+    "3.3.1",
+    "3.3.2",
+    "3.3.6"
+  ],
+  "partes": [
+    {
+      "n": 1,
+      "titulo": "Entender os arquivos",
+      "resultado_esperado": "você consegue explicar o caminho completo, do clique de aprovação ao endpoint atualizado."
+    },
+    {
+      "n": 2,
+      "titulo": "Criar a automação (CloudShell)",
+      "resultado_esperado": "mensagens de criação de cada recurso e, no console de **CodePipeline**, o pipeline `mla-churn-deploy-pipeline` já em execução (criar o pipeline dispara a primeira execução)."
+    },
+    {
+      "n": 3,
+      "titulo": "Primeira execução: o endpoint de produção nasce",
+      "resultado_esperado": "o log mostra `versão aprovada: arn:...` e `teste de fumaça, probabilidade de churn: ...`. O pipeline termina em verde. O endpoint foi criado com a versão aprovada que existia."
+    },
+    {
+      "n": 4,
+      "titulo": "Aprovar uma nova versão (o gatilho)",
+      "resultado_esperado": "o pipeline inicia segundos depois da aprovação, sem ninguém apertar botão."
+    },
+    {
+      "n": 5,
+      "titulo": "Acompanhar o blue/green",
+      "resultado_esperado": "o endpoint volta a `InService` com a configuração nova, e o log termina com `deploy concluído`."
+    },
+    {
+      "n": 6,
+      "titulo": "Forçar um rollback (opcional e recomendado)",
+      "resultado_esperado": "endpoint `InService` na **versão anterior** e pipeline em falha. Foi o **rollback automático**."
+    }
+  ],
+  "arquivos": [
+    "buildspec.yml",
+    "deploy_endpoint.py",
+    "limpar_cicd.py",
+    "regra-eventbridge.json",
+    "setup_cicd.py",
+    "testar_rollback.py"
+  ],
+  "limpeza": [
+    "limpar_cicd.py"
+  ],
+  "nomes_fixos": [
+    "mla-churn-xgb"
+  ]
+}

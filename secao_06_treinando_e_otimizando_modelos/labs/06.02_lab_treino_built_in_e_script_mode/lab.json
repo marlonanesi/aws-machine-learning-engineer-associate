@@ -1,0 +1,56 @@
+{
+  "id": "6.2",
+  "titulo": "Treinando com XGBoost built-in e com script mode (scikit-learn)",
+  "objetivo": "Treinar o modelo de churn de duas formas: com o XGBoost built-in usando Spot Training e com um script scikit-learn em script mode.",
+  "duracao_min": 20,
+  "custo": "US$ 0,10 a 0,40",
+  "servicos": [
+    "Amazon SageMaker AI (Training)",
+    "Amazon S3",
+    "Amazon CloudWatch"
+  ],
+  "pre": [
+    "3.5"
+  ],
+  "skills": [
+    "2.2.1",
+    "2.2.2",
+    "2.2.4"
+  ],
+  "partes": [
+    {
+      "n": 1,
+      "titulo": "Conferir os dados",
+      "resultado_esperado": "treino com 14.000 linhas e 21 colunas de features mais o alvo, validação e teste com 3.000 linhas, e churn em torno de 12% nos três."
+    },
+    {
+      "n": 2,
+      "titulo": "Treinar o XGBoost built-in com Spot",
+      "resultado_esperado": "o job passa por `Starting`, `Downloading`, `Training`, `Uploading` e termina em `Completed`. As métricas de `validation-auc` aparecem nos logs a cada rodada."
+    },
+    {
+      "n": 3,
+      "titulo": "Quanto o Spot economizou?",
+      "resultado_esperado": "o tempo cobrado é menor que o tempo de treino (por exemplo 60% a 70% menor). Em jobs curtos, a economia pode ser pequena: o ganho cresce em treinos longos."
+    },
+    {
+      "n": 4,
+      "titulo": "Treinar com script mode",
+      "resultado_esperado": "`Completed`, com as métricas `validation:auc` e `validation:recall` listadas ao final."
+    },
+    {
+      "n": 5,
+      "titulo": "Comparar no conjunto de teste",
+      "resultado_esperado": "uma linha de métricas por modelo, com AUC em torno de 0,75 a 0,80. Escolha o modelo com base na métrica de negócio: para a Conecta Fibra, **recall** pesa mais (o falso negativo custa caro)."
+    }
+  ],
+  "arquivos": [
+    "06_treino.ipynb",
+    "treino_sklearn.py"
+  ],
+  "limpeza": [],
+  "nomes_fixos": [
+    "mla-churn-xgb",
+    "mla-lab"
+  ]
+}

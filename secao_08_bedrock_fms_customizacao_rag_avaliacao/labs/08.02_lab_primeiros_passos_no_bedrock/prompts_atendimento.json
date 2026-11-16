@@ -1,0 +1,11 @@
+{
+  "sistema": "Você é o assistente de atendimento da Conecta Fibra, um provedor de internet. Responda em português do Brasil, com tom cordial e objetivo. Se não souber a resposta, diga que vai encaminhar para um atendente humano. Nunca invente planos, preços ou prazos.",
+  "prompts": [
+    {"id": 1, "tipo": "classificacao", "texto": "Classifique o chamado em uma destas categorias: COBRANCA, SUPORTE_TECNICO, CANCELAMENTO, COMERCIAL. Responda só com a categoria.\n\nChamado: Minha internet caiu ontem à noite e hoje de manhã continua lenta."},
+    {"id": 2, "tipo": "classificacao", "texto": "Classifique o chamado em uma destas categorias: COBRANCA, SUPORTE_TECNICO, CANCELAMENTO, COMERCIAL. Responda só com a categoria.\n\nChamado: Quero saber por que a minha fatura veio R$ 40 mais alta neste mês."},
+    {"id": 3, "tipo": "resumo", "texto": "Resuma a mensagem do cliente em uma frase de até 20 palavras.\n\nMensagem: Boa tarde, faz três noites seguidas que a minha conexão fica oscilando entre as 21h e as 23h. Já reiniciei o roteador, troquei o cabo, testei no computador por cabo e continua igual. Trabalho de casa e preciso resolver isso rápido, senão vou considerar mudar de operadora."},
+    {"id": 4, "tipo": "extracao", "texto": "Extraia do texto os campos em JSON com as chaves cliente, problema e urgencia (baixa, media ou alta). Responda apenas com o JSON.\n\nTexto: Aqui é o João da Silva, cliente 100231. Estou sem internet desde cedo e tenho uma reunião importante às 14h."},
+    {"id": 5, "tipo": "reescrita", "texto": "Reescreva de forma cordial e profissional, em até duas frases: 'Não dá pra consertar hoje, o técnico só vai amanhã e acabou.'"},
+    {"id": 6, "tipo": "pergunta_sem_contexto", "texto": "Quanto custa o plano de 300 megas da Conecta Fibra?"}
+  ]
+}

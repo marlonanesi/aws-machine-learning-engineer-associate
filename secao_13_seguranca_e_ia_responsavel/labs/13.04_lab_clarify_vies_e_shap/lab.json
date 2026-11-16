@@ -1,0 +1,56 @@
+{
+  "id": "13.4",
+  "titulo": "Clarify: viés e explicabilidade com SHAP",
+  "objetivo": "Rodar o SageMaker Clarify no dataset e no modelo de churn: métricas de viés pré e pós-treino e importância de features com SHAP.",
+  "duracao_min": 14,
+  "custo": "US$ 0,15 a 0,50",
+  "servicos": [
+    "Amazon SageMaker AI (Clarify)",
+    "Amazon S3"
+  ],
+  "pre": [
+    "6.2"
+  ],
+  "skills": [
+    "2.3.4",
+    "1.3.3",
+    "1.3.4"
+  ],
+  "partes": [
+    {
+      "n": 1,
+      "titulo": "O dataset",
+      "resultado_esperado": "churn em torno de 10% a 12% nos demais grupos e em torno de 16% no grupo 60+ (a diferença que vimos na aula de viés)."
+    },
+    {
+      "n": 2,
+      "titulo": "Configurar o Clarify",
+      "resultado_esperado": "você entende que a **faceta** é o grupo sensível que vamos comparar com os demais."
+    },
+    {
+      "n": 3,
+      "titulo": "Viés pré-treino",
+      "resultado_esperado": "CI com valor alto (grupo menor), DPL positivo (churn mais frequente no grupo 60+). No S3, em `relatorios/pre/`, há um relatório HTML/PDF para abrir."
+    },
+    {
+      "n": 4,
+      "titulo": "Viés pós-treino",
+      "resultado_esperado": "o grupo 60+ recebe mais previsões de churn. Discuta: o modelo **reproduz ou amplifica** o padrão dos dados? O que fazer (rebalancear, retirar a feature, ajustar o limiar, documentar no Model Card)?"
+    },
+    {
+      "n": 5,
+      "titulo": "Explicabilidade com SHAP",
+      "resultado_esperado": "as features mais importantes (por exemplo chamados de suporte, atrasos de pagamento e NPS) e a posição de `idade_60_mais`. No S3, em `relatorios/shap/`, há também o SHAP local por cliente."
+    }
+  ],
+  "arquivos": [
+    "13_clarify.ipynb",
+    "limpeza.py"
+  ],
+  "limpeza": [
+    "limpeza.py"
+  ],
+  "nomes_fixos": [
+    "mla-lab"
+  ]
+}

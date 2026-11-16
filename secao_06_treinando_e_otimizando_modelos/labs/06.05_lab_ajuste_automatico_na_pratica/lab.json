@@ -1,0 +1,51 @@
+{
+  "id": "6.5",
+  "titulo": "Ajuste automático de hiperparâmetros na prática",
+  "objetivo": "Rodar um tuning job no XGBoost, acompanhar os trials, escolher o melhor e comparar com o modelo base.",
+  "duracao_min": 12,
+  "custo": "US$ 0,15 a 0,50",
+  "servicos": [
+    "Amazon SageMaker AI (Automatic Model Tuning)"
+  ],
+  "pre": [
+    "6.2"
+  ],
+  "skills": [
+    "2.2.3",
+    "2.2.4"
+  ],
+  "partes": [
+    {
+      "n": 1,
+      "titulo": "O baseline",
+      "resultado_esperado": "o notebook imprime o nome do job base e o `validation:auc` dele (por volta de 0,77)."
+    },
+    {
+      "n": 2,
+      "titulo": "Configurar o tuning",
+      "resultado_esperado": "você consegue justificar por que 2 jobs em paralelo combinam com a busca bayesiana (cada rodada aprende com a anterior)."
+    },
+    {
+      "n": 3,
+      "titulo": "Lançar e acompanhar",
+      "resultado_esperado": "o tuning job termina em `Completed` com 8 trials (alguns podem aparecer como `Stopped`, por early stopping)."
+    },
+    {
+      "n": 4,
+      "titulo": "Os trials e o melhor modelo",
+      "resultado_esperado": "uma tabela ordenada por AUC, um gráfico em que alguns trials superam a linha do baseline e os hiperparâmetros do melhor trial. O ganho costuma ser modesto: AMT melhora o modelo, mas não faz milagre com dados limitados."
+    },
+    {
+      "n": 5,
+      "titulo": "Avaliar no teste",
+      "resultado_esperado": "métricas parecidas ou um pouco melhores que as do XGBoost do lab 6.2. Discuta se o ganho justifica o custo de 8 treinos."
+    }
+  ],
+  "arquivos": [
+    "06_amt.ipynb"
+  ],
+  "limpeza": [],
+  "nomes_fixos": [
+    "mla-lab"
+  ]
+}

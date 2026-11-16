@@ -1,0 +1,59 @@
+{
+  "id": "8.2",
+  "titulo": "Primeiros passos no Bedrock: playground, Converse API e custo por token",
+  "objetivo": "Explorar o playground, chamar um modelo pela Converse API, comparar dois modelos e calcular o custo por requisição.",
+  "duracao_min": 12,
+  "custo": "US$ 0,01 a 0,10",
+  "servicos": [
+    "Amazon Bedrock"
+  ],
+  "pre": [
+    "1.5"
+  ],
+  "skills": [
+    "2.1.1",
+    "2.1.7",
+    "4.3.8"
+  ],
+  "partes": [
+    {
+      "n": 1,
+      "titulo": "Conhecer o playground",
+      "resultado_esperado": "uma resposta no playground. Veja os controles de **temperatura**, **Top P** e **máximo de tokens** e o contador de tokens."
+    },
+    {
+      "n": 2,
+      "titulo": "O catálogo por código e o ID do modelo",
+      "resultado_esperado": "uma tabela de modelos e os IDs escolhidos para o modelo pequeno (Nova Micro) e o médio (Nova Lite)."
+    },
+    {
+      "n": 3,
+      "titulo": "Primeira chamada pela Converse API",
+      "resultado_esperado": "a resposta do assistente e um resumo do uso: `inputTokens`, `outputTokens` e `latencia_ms`. O **System prompt** do arquivo `prompts_atendimento.json` define o papel do assistente."
+    },
+    {
+      "n": 4,
+      "titulo": "Temperatura e máximo de tokens",
+      "resultado_esperado": "com temperatura 0, as respostas são muito parecidas. Com temperatura 1, variam bastante. Com 30 tokens, a resposta é **cortada** (`stopReason = max_tokens`)."
+    },
+    {
+      "n": 5,
+      "titulo": "Comparar dois modelos",
+      "resultado_esperado": "o modelo pequeno é mais rápido e mais barato e costuma bastar em classificação e extração. No prompt 6, o risco de alucinação aparece: é o motivo do RAG."
+    },
+    {
+      "n": 6,
+      "titulo": "Credenciais para o Bedrock (só leitura)",
+      "resultado_esperado": "você consegue dizer quando usar cada tipo: **roles** em produção, **API keys de curto prazo** em testes, e por que evitar chaves de longo prazo."
+    }
+  ],
+  "arquivos": [
+    "08_bedrock_primeiros_passos.ipynb",
+    "prompts_atendimento.json"
+  ],
+  "limpeza": [],
+  "nomes_fixos": [
+    "mla-ia-generativa",
+    "mla-lab"
+  ]
+}
