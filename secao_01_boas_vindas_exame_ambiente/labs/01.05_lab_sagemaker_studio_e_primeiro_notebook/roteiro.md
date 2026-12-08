@@ -41,7 +41,7 @@ Criar o domínio do **Amazon SageMaker AI Studio**, abrir um ambiente **JupyterL
 **Resultado esperado:** o JupyterLab abre numa nova aba, com o gerenciador de arquivos à esquerda.
 
 ## Parte 3 - Liberar os serviços de IA para a role de execução
-A role criada pelo Studio acessa o SageMaker e o S3, mas **não** o Amazon Bedrock, o S3 Vectors nem os serviços de IA (Rekognition, Polly e outros). Vamos acrescentar uma política única, que os laboratórios de IA vão usar.
+A role criada pelo Studio dá conta do SageMaker, mas pode não ter acesso ao bucket do curso e **não** usa o Amazon Bedrock, o S3 Vectors nem os serviços de IA (Rekognition, Polly e outros). Vamos acrescentar uma política única, que os laboratórios do curso vão usar.
 
 1. No console, abra **IAM**, **Roles** (Funções) e procure a role de execução do seu domínio (o nome começa com `AmazonSageMaker-ExecutionRole-`). Dica: no **SageMaker AI**, **Domains**, abra o seu domínio e veja o **Execution role**.
 2. **Add permissions** (Adicionar permissões), **Create inline policy** (Criar política em linha), aba **JSON**.
