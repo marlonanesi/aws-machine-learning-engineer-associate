@@ -49,23 +49,35 @@ def ler_csv(uri, **kwargs):
 
 
 def _garante_bucket(bucket, regiao, lab):
+    """Cria o bucket do curso se não existir e (re)aplica a tag e o bloqueio de acesso público.
+
+    A configuração roda também quando o bucket já existe: assim, uma execução que parou no meio se corrige na próxima.
+    """
     s3 = boto3.client("s3", region_name=regiao)
     try:
         s3.head_bucket(Bucket=bucket)
-        return
     except ClientError as e:
-        if e.response["Error"]["Code"] not in ("404", "NoSuchBucket", "403"):
-            raise
-        if e.response["Error"]["Code"] == "403":
+        codigo = e.response["Error"]["Code"]
+        if codigo == "403":
             raise RuntimeError(f"O bucket {bucket} existe mas não é seu ou não há permissão.") from e
-    args = {"Bucket": bucket}
-    if regiao != "us-east-1":
-        args["CreateBucketConfiguration"] = {"LocationConstraint": regiao}
-    s3.create_bucket(**args)
-    s3.put_bucket_tagging(Bucket=bucket, Tagging={"TagSet": [{"Key": "curso", "Value": "mla-c02"}]})
-    s3.put_public_access_block(Bucket=bucket, PublicAccessBlockConfiguration={
-        "BlockPublicAcls": True, "IgnorePublicAcls": True, "BlockPublicPolicy": True, "RestrictPublicBuckets": True})
-    print(f"bucket {bucket} criado")
+        if codigo not in ("404", "NoSuchBucket"):
+            raise
+        args = {"Bucket": bucket}
+        if regiao != "us-east-1":
+            args["CreateBucketConfiguration"] = {"LocationConstraint": regiao}
+        s3.create_bucket(**args)
+        print(f"bucket {bucket} criado")
+    try:
+        s3.put_bucket_tagging(Bucket=bucket, Tagging={"TagSet": [{"Key": "curso", "Value": "mla-c02"}]})
+        s3.put_public_access_block(Bucket=bucket, PublicAccessBlockConfiguration={
+            "BlockPublicAcls": True, "IgnorePublicAcls": True, "BlockPublicPolicy": True, "RestrictPublicBuckets": True})
+    except ClientError as e:
+        if e.response["Error"]["Code"] != "AccessDenied":
+            raise
+        raise RuntimeError(
+            f"Sem permissão para configurar o bucket {bucket}. Confira se a role de execução tem a versão atual da "
+            "política mla-ia-generativa (lab 1.5, Parte 3) e rode esta célula de novo."
+        ) from e
 
 
 def apagar_prefixo(bucket, prefixo):
