@@ -10,7 +10,7 @@ Automatizar o deploy: **aprovar uma versão no Model Registry** dispara uma regr
 ## Pré-requisitos
 - Labs 7.3 e 10.2 concluídos (grupo `mla-churn-xgb` com versões; ideal: uma versão **pendente** criada pelo pipeline do lab 10.2 e uma versão já **aprovada** do lab 7.3)
 - Usuário `mla-admin` no console e o **AWS CloudShell** (região **us-east-2**)
-- Material do curso clonado no CloudShell (`git clone <URL-do-repositório-do-curso> mla-c02`)
+- Material do curso clonado no CloudShell (`git clone https://github.com/marlonanesi/aws-machine-learning-engineer-associate.git mla-c02`)
 
 ## Serviços usados
 - Amazon SageMaker AI (Model Registry, Endpoints), Amazon EventBridge

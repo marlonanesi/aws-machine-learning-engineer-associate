@@ -26,7 +26,7 @@ S3 lake/raw/clientes (CSV)  --Crawler-->  Glue Data Catalog (database mla_conect
 
 ## Parte 1 - Preparar os dados no S3
 1. Abra o **AWS CloudShell** (ícone de terminal na barra superior do console) ou o terminal do Studio.
-2. Entre na pasta deste lab. No Studio ela já está clonada. No CloudShell, clone o material (`git clone <URL-do-repositório-do-curso> mla-c02`) e entre na pasta do lab. Execute: `python setup_dados.py`.
+2. Entre na pasta deste lab. No Studio ela já está clonada. No CloudShell, clone o material (`git clone https://github.com/marlonanesi/aws-machine-learning-engineer-associate.git mla-c02`) e entre na pasta do lab. Execute: `python setup_dados.py`.
 3. O script copia `dados/clientes_conecta.csv` para `lake/raw/clientes/` e imprime o **nome do seu bucket** e o arquivo `consultas_prontas.sql`, com o bucket já preenchido. Anote o nome do bucket.
 
 **Resultado esperado:** no console do **S3**, a pasta `lake/raw/clientes/` contém `clientes_conecta.csv`.

@@ -1,0 +1,61 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "BedrockParaOsLabs",
+      "Effect": "Allow",
+      "Action": ["bedrock:*"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "S3VectorsParaOsLabs",
+      "Effect": "Allow",
+      "Action": ["s3vectors:*"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AgentCoreParaOsLabs",
+      "Effect": "Allow",
+      "Action": ["bedrock-agentcore:*"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ServicosDeIaParaOsLabs",
+      "Effect": "Allow",
+      "Action": ["rekognition:Detect*", "polly:SynthesizeSpeech", "polly:DescribeVoices", "comprehend:Detect*", "textract:Detect*", "textract:Analyze*"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "MlflowParaOsLabs",
+      "Effect": "Allow",
+      "Action": ["sagemaker-mlflow:*", "sagemaker:CreateMlflowTrackingServer", "sagemaker:DescribeMlflowTrackingServer",
+                 "sagemaker:UpdateMlflowTrackingServer", "sagemaker:StopMlflowTrackingServer", "sagemaker:StartMlflowTrackingServer",
+                 "sagemaker:DeleteMlflowTrackingServer", "sagemaker:ListMlflowTrackingServers", "sagemaker:CreatePresignedMlflowTrackingServerUrl"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ObservabilidadeParaOsLabs",
+      "Effect": "Allow",
+      "Action": ["cloudwatch:*", "logs:*", "sns:CreateTopic", "sns:DeleteTopic", "sns:Subscribe", "sns:Unsubscribe", "sns:Publish",
+                 "sns:GetTopicAttributes", "sns:SetTopicAttributes", "sns:ListTopics", "sns:ListSubscriptionsByTopic", "sns:TagResource"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "KmsParaOsLabs",
+      "Effect": "Allow",
+      "Action": ["kms:Encrypt", "kms:Decrypt", "kms:GenerateDataKey", "kms:DescribeKey", "kms:CreateGrant", "kms:ListAliases"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "PassRoleSomenteParaServicosDeIA",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": ["bedrock.amazonaws.com", "bedrock-agentcore.amazonaws.com"]
+        }
+      }
+    }
+  ]
+}

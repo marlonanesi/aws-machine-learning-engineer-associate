@@ -1,0 +1,14 @@
+[
+  {"id": 1, "pergunta": "Quanto custa o plano de 300 megas?", "documento_esperado": "planos_e_precos.md", "resposta_esperada": "R$ 99,90 por mês."},
+  {"id": 2, "pergunta": "Minha internet fica caindo de noite, o que posso fazer?", "documento_esperado": "suporte_tecnico.md", "resposta_esperada": "Conectar por cabo, usar 5 GHz, ver se há atualização do roteador e abrir chamado se persistir por mais de 3 noites."},
+  {"id": 3, "pergunta": "Qual é a multa por atraso na fatura?", "documento_esperado": "cobranca_e_faturas.md", "resposta_esperada": "Multa de 2% e juros de 1% ao mês."},
+  {"id": 4, "pergunta": "Posso desistir do contrato nos primeiros dias depois de contratar online?", "documento_esperado": "cancelamento_e_retencao.md", "resposta_esperada": "Sim, em até 7 dias corridos, sem multa."},
+  {"id": 5, "pergunta": "O roteador do plano de 100 megas é Wi-Fi 6?", "documento_esperado": "wifi_e_equipamentos.md", "resposta_esperada": "Não, é Wi-Fi 5. Dá para trocar por Wi-Fi 6 por mais R$ 10,00 por mês."},
+  {"id": 6, "pergunta": "Como peço a exclusão dos meus dados pessoais?", "documento_esperado": "privacidade_e_lgpd.md", "resposta_esperada": "Ao Encarregado de Proteção de Dados pelo e-mail ou pelo aplicativo."},
+  {"id": 7, "pergunta": "Em quanto tempo religam a internet depois que eu pago a fatura atrasada?", "documento_esperado": "cobranca_e_faturas.md", "resposta_esperada": "Em até 24 horas, sem taxa de religação."},
+  {"id": 8, "pergunta": "Quanto custa um ponto mesh adicional?", "documento_esperado": "wifi_e_equipamentos.md", "resposta_esperada": "R$ 15,00 por mês por ponto adicional."},
+  {"id": 9, "pergunta": "Quanto tempo leva a visita técnica?", "documento_esperado": "suporte_tecnico.md", "resposta_esperada": "Em até 48 horas depois da abertura do chamado."},
+  {"id": 10, "pergunta": "Se eu não devolver o roteador depois de cancelar, pago alguma coisa?", "documento_esperado": "cancelamento_e_retencao.md", "resposta_esperada": "Sim, R$ 180,00 pelo roteador e R$ 250,00 pela ONU."},
+  {"id": 11, "pergunta": "Quanto custa o pacote de TV?", "documento_esperado": "planos_e_precos.md", "resposta_esperada": "R$ 39,90 por mês, com 80 canais."},
+  {"id": 12, "pergunta": "Por quanto tempo vocês guardam os registros de conexão?", "documento_esperado": "privacidade_e_lgpd.md", "resposta_esperada": "Por 1 ano."}
+]

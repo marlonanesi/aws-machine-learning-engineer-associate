@@ -53,7 +53,7 @@ A role criada pelo Studio acessa o SageMaker e o S3, mas **não** o Amazon Bedro
 
 ## Parte 4 - Baixar o material do curso
 1. No JupyterLab, abra o **Terminal** (File, New, Terminal).
-2. Baixe o material do curso: `git clone <URL-do-repositório-do-curso> mla-c02` e entre na pasta com `cd mla-c02`.
+2. Baixe o material do curso: `git clone https://github.com/marlonanesi/aws-machine-learning-engineer-associate.git mla-c02` e entre na pasta com `cd mla-c02`.
    - Sem acesso ao repositório? Use o botão **Upload** do JupyterLab com o arquivo `.zip` do curso e descompacte com `unzip`.
 3. Abra a pasta `secao_01_boas_vindas_exame_ambiente/labs/01.05_lab_sagemaker_studio_e_primeiro_notebook` e o arquivo `00_ambiente.ipynb`.
 
